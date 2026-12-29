@@ -22,9 +22,8 @@ Nebula Menu 使用 Unity 的 IMGUI（`OnGUI` + `GUI.*`）绘制界面。本补�
 ## 安装
 
 1. 安装 [RedLoader](https://github.com/ToniMacaroni/RedLoader) 与原版 [Nebula Menu](https://sotf-mods.com/zh/mods/nebulamods/nebula-menu)；
-2. 下载本仓库的 [Release](https://github.com/k694631546-sketch/nebula-menu-zh/releases) 中的 `NebulaMenuZh.dll`；
-3. 放入游戏目录 `Sons Of The Forest\_Redloader\Mods\`；
-4. 将 `manifest.json` 放入 `Sons Of The Forest\_Redloader\Mods\NebulaMenuZh\`。
+2. 下载本仓库的 [Release](https://github.com/k694631546-sketch/nebula-menu-zh/releases) 中的 `nebula-menu-zh-1.0.0.zip`（或单独的 `NebulaMenuZh.dll`）；
+3. 解压 zip 到游戏根目录（即包含 `SonsOfTheForest.exe` 的目录），会自动得到 `_Redloader/Mods/NebulaMenuZh.dll` 与 `_Redloader/Mods/NebulaMenuZh/manifest.json`；若手动安装，则把 `NebulaMenuZh.dll` 放入 `_Redloader\Mods\`，把 `manifest.json` 放入 `_Redloader\Mods\NebulaMenuZh\`。
 
 最终结构：
 

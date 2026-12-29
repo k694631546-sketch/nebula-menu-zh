@@ -1,11 +1,13 @@
 {
-  "$schema": "https://raw.githubusercontent.com/ToniMacaroni/RedLoader/main/MetadataSchema.json",
   "id": "NebulaMenuZh",
   "name": "Nebula Menu 汉化",
-  "author": "SOTF 汉化组",
+  "author": "hunningtuu",
   "version": "1.0.0",
-  "description": "Nebula Menu 模组的中文汉化补丁，自动将菜单界面翻译为简体中文。",
+  "description": "Nebula Menu 的简体中文汉化补丁，自动将菜单界面翻译为中文。需要先安装原版 Nebula Menu。",
   "gameVersion": "1.0.0",
+  "loaderVersion": "0.8.6",
   "type": "Mod",
-  "dependencies": ["NebulaMenu"]
+  "platform": "Client",
+  "dependencies": ["NebulaMenu"],
+  "url": "https://github.com/k694631546-sketch/nebula-menu-zh"
 }

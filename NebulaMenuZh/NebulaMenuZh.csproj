@@ -15,38 +15,76 @@
         <ProjectAlias Condition="'$(ProjectAlias)' == ''">_Redloader</ProjectAlias>
     </PropertyGroup>
 
+    <!-- Release 构建不把本机路径写入 DLL（不生成 pdb） -->
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <DebugType>none</DebugType>
+        <DebugSymbols>false</DebugSymbols>
+    </PropertyGroup>
+
     <ItemGroup>
         <!-- 加载器运行时程序集（位于游戏 _Redloader\net6 目录） -->
         <Reference Include="RedLoader">
             <HintPath>$(GamePath)\$(ProjectAlias)\net6\RedLoader.dll</HintPath>
+            <Private>false</Private>
         </Reference>
         <Reference Include="SonsSdk">
             <HintPath>$(GamePath)\$(ProjectAlias)\net6\SonsSdk.dll</HintPath>
+            <Private>false</Private>
         </Reference>
         <Reference Include="0Harmony">
             <HintPath>$(GamePath)\$(ProjectAlias)\net6\0Harmony.dll</HintPath>
+            <Private>false</Private>
         </Reference>
         <!-- Unity 游戏程序集（位于游戏 _Redloader\Game 目录） -->
         <Reference Include="UnityEngine.CoreModule">
             <HintPath>$(GamePath)\$(ProjectAlias)\Game\UnityEngine.CoreModule.dll</HintPath>
+            <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine.IMGUIModule">
             <HintPath>$(GamePath)\$(ProjectAlias)\Game\UnityEngine.IMGUIModule.dll</HintPath>
+            <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine.TextRenderingModule">
             <HintPath>$(GamePath)\$(ProjectAlias)\Game\UnityEngine.TextRenderingModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="Il2Cppmscorlib">
+            <HintPath>$(GamePath)\$(ProjectAlias)\Game\Il2Cppmscorlib.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="Il2CppInterop.Runtime">
+            <HintPath>$(GamePath)\$(ProjectAlias)\net6\Il2CppInterop.Runtime.dll</HintPath>
+            <Private>false</Private>
         </Reference>
     </ItemGroup>
 
     <!-- 词典以编译期内嵌字典形式包含（ZhDict.Designer.cs 由 zh.json 生成），
          不依赖运行时 JSON 库；zh.json 保留为人类可读的翻译源文件。 -->
 
-    <!-- 构建后自动拷贝到游戏 Mods 目录（结构与原版 Nebula Menu 一致） -->
-    <Target Name="CopyToMods" AfterTargets="Build">
+    <!-- 构建后自动拷贝到游戏 Mods 目录（结构与原版 Nebula Menu 一致）；传 -p:DisableCopyToGame=true 可跳过 -->
+    <Target Name="CopyToMods" AfterTargets="Build" Condition="'$(DisableCopyToGame)' != 'true'">
         <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll"
               DestinationFolder="$(GamePath)\$(ProjectAlias)\Mods" />
         <Copy SourceFiles="manifest.json"
               DestinationFolder="$(GamePath)\$(ProjectAlias)\Mods\NebulaMenuZh" />
+    </Target>
+
+    <!-- Release 构建输出可直接上传的 zip：ReleaseBuild\NebulaMenuZh-<version>.zip
+         解压后直接落在游戏根目录：Mods\NebulaMenuZh.dll + Mods\NebulaMenuZh\manifest.json -->
+    <Target Name="PackageReleaseZip" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' and '$(DisableReleaseZip)' != 'true'">
+        <PropertyGroup>
+            <ReleaseStageDir>$(MSBuildProjectDirectory)\obj\Release\ReleaseStage\</ReleaseStageDir>
+            <ReleaseZipDir>$(MSBuildProjectDirectory)\..\ReleaseBuild\</ReleaseZipDir>
+            <ReleaseZipFile>$(ReleaseZipDir)$(AssemblyName)-$(Version).zip</ReleaseZipFile>
+        </PropertyGroup>
+        <RemoveDir Directories="$(ReleaseStageDir)" />
+        <MakeDir Directories="$(ReleaseStageDir)Mods\$(AssemblyName)" />
+        <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(ReleaseStageDir)Mods\$(AssemblyName).dll" />
+        <Copy SourceFiles="manifest.json" DestinationFiles="$(ReleaseStageDir)Mods\$(AssemblyName)\manifest.json" />
+        <MakeDir Directories="$(ReleaseZipDir)" />
+        <ZipDirectory SourceDirectory="$(ReleaseStageDir)" DestinationFile="$(ReleaseZipFile)" Overwrite="true" />
+        <RemoveDir Directories="$(ReleaseStageDir)" />
+        <Message Importance="high" Text="发布包已生成: $(ReleaseZipFile)" />
     </Target>
 
 </Project>
