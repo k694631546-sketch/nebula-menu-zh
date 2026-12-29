@@ -23,13 +23,12 @@ Nebula Menu 使用 Unity 的 IMGUI（`OnGUI` + `GUI.*`）绘制界面。本补�
 
 1. 安装 [RedLoader](https://github.com/ToniMacaroni/RedLoader) 与原版 [Nebula Menu](https://sotf-mods.com/zh/mods/nebulamods/nebula-menu)；
 2. 下载本仓库的 [Release](https://github.com/k694631546-sketch/nebula-menu-zh/releases) 中的 `nebula-menu-zh-1.0.0.zip`（或单独的 `NebulaMenuZh.dll`）；
-3. 解压 zip 到游戏根目录（即包含 `SonsOfTheForest.exe` 的目录），会自动得到 `_Redloader/Mods/NebulaMenuZh.dll` 与 `_Redloader/Mods/NebulaMenuZh/manifest.json`；若手动安装，则把 `NebulaMenuZh.dll` 放入 `_Redloader\Mods\`，把 `manifest.json` 放入 `_Redloader\Mods\NebulaMenuZh\`。
+3. 解压 zip 到游戏根目录（即包含 `SonsOfTheForest.exe` 的目录），会自动得到 `Mods/NebulaMenuZh.dll` 与 `Mods/NebulaMenuZh/manifest.json`；若手动安装，则把 `NebulaMenuZh.dll` 放入游戏根目录的 `Mods\`，把 `manifest.json` 放入 `Mods\NebulaMenuZh\`。
 
 最终结构：
 
 ```
-_Redloader/
-└── Mods/
+Mods/                              （游戏根目录下）
     ├── NebulaMenu.dll              ← 原版 Nebula Menu
     ├── NebulaMenu/
     │   └── manifest.json           ← 原版 Nebula Menu 清单
@@ -56,7 +55,7 @@ dotnet build NebulaMenuZh\NebulaMenuZh.csproj -c Release `
   -p:ProjectAlias="_Redloader"
 ```
 
-构建完成后，`NebulaMenuZh.dll` 与 `manifest.json` 会自动拷贝到游戏 `_Redloader\Mods\` 目录。
+构建完成后，`NebulaMenuZh.dll` 与 `manifest.json` 会自动拷贝到游戏根目录的 `Mods\` 目录。
 
 ## 词典
 
@@ -65,7 +64,7 @@ dotnet build NebulaMenuZh\NebulaMenuZh.csproj -c Release `
 - `NebulaMenuZh/zh.json` —— 人类可读的翻译源文件（627 条，简体中文）；
 - `NebulaMenuZh/ZhDict.Designer.cs` —— 由 `zh.json` 生成的 C# 字典（构建时直接编译进 DLL）。
 
-如需增改翻译，编辑 `zh.json` 后重新生成 `ZhDict.Designer.cs` 并构建即可。术语表参见 [`translation-glossary.md`](../translation-glossary.md)。
+如需增改翻译，编辑 `zh.json` 后重新生成 `ZhDict.Designer.cs` 并构建即可。术语表参见 [`translation-glossary.md`](translation-glossary.md)。
 
 ## 致谢
 
