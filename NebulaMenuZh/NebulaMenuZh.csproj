@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net6</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <AssemblyName>NebulaMenuZh</AssemblyName>
+        <RootNamespace>NebulaMenuZh</RootNamespace>
+        <Version>1.0.0</Version>
+        <Description>Nebula Menu 汉化补丁</Description>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+        <!-- 游戏路径与 RedLoader 目录，可通过命令行 -p:GamePath=... 覆盖 -->
+        <GamePath Condition="'$(GamePath)' == ''">F:\SteamLibrary\steamapps\common\Sons Of The Forest</GamePath>
+        <ProjectAlias Condition="'$(ProjectAlias)' == ''">_Redloader</ProjectAlias>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- 加载器运行时程序集（位于游戏 _Redloader\net6 目录） -->
+        <Reference Include="RedLoader">
+            <HintPath>$(GamePath)\$(ProjectAlias)\net6\RedLoader.dll</HintPath>
+        </Reference>
+        <Reference Include="SonsSdk">
+            <HintPath>$(GamePath)\$(ProjectAlias)\net6\SonsSdk.dll</HintPath>
+        </Reference>
+        <Reference Include="0Harmony">
+            <HintPath>$(GamePath)\$(ProjectAlias)\net6\0Harmony.dll</HintPath>
+        </Reference>
+        <!-- Unity 游戏程序集（位于游戏 _Redloader\Game 目录） -->
+        <Reference Include="UnityEngine.CoreModule">
+            <HintPath>$(GamePath)\$(ProjectAlias)\Game\UnityEngine.CoreModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.IMGUIModule">
+            <HintPath>$(GamePath)\$(ProjectAlias)\Game\UnityEngine.IMGUIModule.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.TextRenderingModule">
+            <HintPath>$(GamePath)\$(ProjectAlias)\Game\UnityEngine.TextRenderingModule.dll</HintPath>
+        </Reference>
+    </ItemGroup>
+
+    <!-- 词典以编译期内嵌字典形式包含（ZhDict.Designer.cs 由 zh.json 生成），
+         不依赖运行时 JSON 库；zh.json 保留为人类可读的翻译源文件。 -->
+
+    <!-- 构建后自动拷贝到游戏 Mods 目录（结构与原版 Nebula Menu 一致） -->
+    <Target Name="CopyToMods" AfterTargets="Build">
+        <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll"
+              DestinationFolder="$(GamePath)\$(ProjectAlias)\Mods" />
+        <Copy SourceFiles="manifest.json"
+              DestinationFolder="$(GamePath)\$(ProjectAlias)\Mods\NebulaMenuZh" />
+    </Target>
+
+</Project>

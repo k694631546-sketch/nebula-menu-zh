@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ToniMacaroni/RedLoader/main/MetadataSchema.json",
+  "id": "NebulaMenuZh",
+  "name": "Nebula Menu 汉化",
+  "author": "SOTF 汉化组",
+  "version": "1.0.0",
+  "description": "Nebula Menu 模组的中文汉化补丁，自动将菜单界面翻译为简体中文。",
+  "gameVersion": "1.0.0",
+  "type": "Mod",
+  "dependencies": ["NebulaMenu"]
+}
