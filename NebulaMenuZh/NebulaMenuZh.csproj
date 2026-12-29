@@ -64,9 +64,9 @@
     <!-- 构建后自动拷贝到游戏 Mods 目录（结构与原版 Nebula Menu 一致）；传 -p:DisableCopyToGame=true 可跳过 -->
     <Target Name="CopyToMods" AfterTargets="Build" Condition="'$(DisableCopyToGame)' != 'true'">
         <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll"
-              DestinationFolder="$(GamePath)\$(ProjectAlias)\Mods" />
+              DestinationFolder="$(GamePath)\Mods" />
         <Copy SourceFiles="manifest.json"
-              DestinationFolder="$(GamePath)\$(ProjectAlias)\Mods\NebulaMenuZh" />
+              DestinationFolder="$(GamePath)\Mods\NebulaMenuZh" />
     </Target>
 
     <!-- Release 构建输出可直接上传的 zip：ReleaseBuild\NebulaMenuZh-<version>.zip
