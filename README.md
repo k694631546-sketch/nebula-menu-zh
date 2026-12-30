@@ -11,6 +11,7 @@
 - 覆盖设置页的配置项名称、说明与分组标签，以及物品生成页面中来自游戏数据的物品名称（666 条官方物品名，支持中文搜索）；
 - 通过 Harmony 拦截 IMGUI 的 `GUI.Label` / `GUI.Button` / `GUI.Box` 文本绘制，无需修改原版 DLL；
 - 把界面动态字体 `Segoe UI` 重定向为 `Microsoft YaHei`，保证中文正常显示；
+- 内置界面缩放补丁：按游戏渲染分辨率、Windows DPI 缩放和系统文字大小自动放大整个菜单（文字、控件与面板同步），并支持在游戏内模组设置中手动微调；
 - 词典内嵌在补丁 DLL 中，安装后即用，无需额外文件。
 
 ## 工作原理
@@ -21,11 +22,25 @@ Nebula Menu 使用 Unity 的 IMGUI（`OnGUI` + `GUI.*`）绘制界面。本补�
 2. 拦截 `Font.CreateDynamicFontFromOSFont`，把 `"Segoe UI"` 替换为 `"Microsoft YaHei"`（Windows 自带中文字体）；
 3. 采用「整串精确匹配 → 动态文本模板 → 带词边界的片段替换」三阶段策略，避免短单词（On / To / All / Log / Key 等）作为子串污染其他文本；
 4. 在 `NebulaMenu.Items.Load` 之后用反射把物品列表的标题替换为官方中文名，并把中文追加到搜索字段中。
+5. 用 Harmony Transpiler 替换 `NebulaMenu.Menu.DrawMenu` 中读取 `Settings.Scale.Value` 的指令，把最终缩放倍率改为「原版菜单大小 × 自动适配倍率 × 手动倍率」。`GUI.matrix`、居中计算和控件尺寸共用同一倍率，因此文字和 UI 框会等比例放大且始终居中。
+
+## 界面缩放（自动 + 手动）
+
+汉化补丁同时是 Nebula Menu 的界面缩放增强模组：
+
+- **自动适配**：读取游戏渲染分辨率（`Screen.width/height`）、Windows 系统 DPI 缩放（96/125/150/175/200%）和 Windows「文本大小」辅助功能设置（`TextScaleFactor`），自动计算附加倍率；1080p / 100% / 100% 文本时保持 1.0 倍，高分屏、高 DPI 或放大系统文字时会按强度放大。
+- **手动调整**：在游戏内 **模组管理器 → 模组 → Nebula Menu 汉化 → 设置** 中有三项：
+  - `自动适配界面缩放`（开关，默认开）
+  - `自动缩放强度`（0.50–1.60，默认 1.00）
+  - `手动缩放倍率`（0.50–2.00，默认 1.00）
+- 原版 Nebula Menu「设置」页里的 `菜单大小 / Menu size` 滑条仍然有效，并作为缩放的基础倍率。
+- 最终倍率示例（本机实测）：3200×2136、Windows 200% 缩放、系统文字 100%、原版菜单大小 1.60 时，自动倍率 1.699，最终 2.72×，菜单文字与边框清晰且完整显示在屏幕内。
+- 设置会保存到 `UserData/_Redloader.cfg` 的 `[NebulaMenuZh]` 段，下一次启动继续生效。
 
 ## 安装
 
 1. 安装 [RedLoader](https://github.com/ToniMacaroni/RedLoader) 与原版 [Nebula Menu](https://sotf-mods.com/zh/mods/nebulamods/nebula-menu)；
-2. 下载本仓库的 [Release](https://github.com/k694631546-sketch/nebula-menu-zh/releases) 中的 `nebula-menu-zh-1.1.0.zip`（或单独的 `NebulaMenuZh.dll`）；
+2. 下载本仓库的 [Release](https://github.com/k694631546-sketch/nebula-menu-zh/releases) 中的 `nebula-menu-zh-1.2.0.zip`（或单独的 `NebulaMenuZh.dll`）；
 3. 解压 zip 到游戏根目录（即包含 `SonsOfTheForest.exe` 的目录），会自动得到 `Mods/NebulaMenuZh.dll` 与 `Mods/NebulaMenuZh/manifest.json`；若手动安装，则把 `NebulaMenuZh.dll` 放入游戏根目录的 `Mods\`，把 `manifest.json` 放入 `Mods\NebulaMenuZh\`。
 
 最终结构：
@@ -70,6 +85,7 @@ dotnet build NebulaMenuZh\NebulaMenuZh.csproj -c Release `
 - `NebulaMenuZh/ItemZh.Designer.cs` —— 由 `items.json` 生成的物品名字典；
 - `NebulaMenuZh/Localization.cs` —— 翻译引擎（整串 / 模板 / 片段三阶段，带词边界保护）；
 - `NebulaMenuZh/ItemsPatch.cs` —— 物品列表汉化补丁；
+- `NebulaMenuZh/ScaleManager.cs` —— 界面/文字缩放增强：自动适配、手动倍率配置项与 `DrawMenu` Transpiler；
 
 如需增改翻译，编辑 `zh.json` / `items.json` 后重新生成对应 `*.Designer.cs` 并构建即可。术语表参见 [`translation-glossary.md`](translation-glossary.md)。
 

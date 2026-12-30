@@ -21,6 +21,9 @@ public class Main : SonsMod
         Localization.Init();
         LoggerInstance.Msg($"Nebula Menu 汉化 已加载：{Localization.Count} 条界面翻译，{Localization.ItemCount} 条官方物品名。");
 
+        // 界面缩放：在模组设置页创建自动/手动选项，并拦截 Menu.DrawMenu 的缩放读取。
+        ScaleManager.Init();
+
         // 原版 NebulaMenu.Items 是 internal 类型，这里用反射拿方法并挂 Postfix，不引入对闭源 DLL 的编译期依赖。
         try
         {
@@ -40,6 +43,29 @@ public class Main : SonsMod
         catch (Exception ex)
         {
             LoggerInstance.Warning("Nebula Menu 汉化：挂接物品列表翻译补丁失败：" + ex.Message);
+        }
+
+        try
+        {
+            var menuType = AccessTools.TypeByName("NebulaMenu.Menu");
+            var drawMenu = menuType != null ? AccessTools.Method(menuType, "DrawMenu") : null;
+            if (drawMenu != null)
+            {
+                HarmonyInstance.Patch(drawMenu,
+                    transpiler: new HarmonyMethod(typeof(ScaleManager), nameof(ScaleManager.DrawMenuTranspiler)));
+                if (ScaleManager.TranspilerMatched)
+                    LoggerInstance.Msg("Nebula Menu 汉化：界面缩放补丁已挂接。");
+                else
+                    LoggerInstance.Warning("Nebula Menu 汉化：界面缩放补丁未匹配到 DrawMenu 的缩放读取点。");
+            }
+            else
+            {
+                LoggerInstance.Warning("Nebula Menu 汉化：未找到 NebulaMenu.Menu.DrawMenu，界面缩放不可用。");
+            }
+        }
+        catch (Exception ex)
+        {
+            LoggerInstance.Warning("Nebula Menu 汉化：挂接界面缩放补丁失败：" + ex);
         }
     }
 }

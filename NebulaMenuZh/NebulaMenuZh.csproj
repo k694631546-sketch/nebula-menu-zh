@@ -7,8 +7,8 @@
         <Nullable>disable</Nullable>
         <AssemblyName>NebulaMenuZh</AssemblyName>
         <RootNamespace>NebulaMenuZh</RootNamespace>
-        <Version>1.1.0</Version>
-        <Description>Nebula Menu 汉化补丁</Description>
+        <Version>1.2.0</Version>
+        <Description>Nebula Menu 汉化与界面缩放补丁</Description>
         <GenerateDocumentationFile>false</GenerateDocumentationFile>
         <!-- 游戏路径与 RedLoader 目录，可通过命令行 -p:GamePath=... 覆盖 -->
         <GamePath Condition="'$(GamePath)' == ''">F:\SteamLibrary\steamapps\common\Sons Of The Forest</GamePath>
